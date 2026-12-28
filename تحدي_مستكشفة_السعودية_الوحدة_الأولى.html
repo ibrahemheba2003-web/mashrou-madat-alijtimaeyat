@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي مستكشفة السعودية | الوحدة الأولى</title>
+<meta name="claude:search" content="لعبة تعليمية عربية تفاعلية لطالبات الصف الثالث المتوسط في مادة الدراسات الاجتماعية، عن جغرافية المملكة العربية السعودية: الموقع والتضاريس والمناخ وتوزيع السكان وتركيبتهم وعددهم. فيها ثلاث محطات بأسئلة اختيار وصح وخطأ ومطابقة وخريطة، ونقاط ونجوم، وشهادة إنجاز قابلة للطباعة.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0d4a38; --green-dark:#08322639; --green2:#0a3a2c;
+  --gold:#d4a84b; --gold-light:#f0d68a;
+  --beige:#f6eedb; --sand:#e8d6ae; --ink:#1d2b24;
+  --red:#b53a3a; --ok:#2e8b57;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(212,168,75,.25) 0, transparent 38%),
+    radial-gradient(circle at 90% 90%, rgba(212,168,75,.18) 0, transparent 40%),
+    linear-gradient(170deg,#0a3a2c 0%,#0d4a38 55%,#1b5e48 100%);
+  background-attachment:fixed;
+}
+.screen{display:none;min-height:100vh;padding:20px 14px 40px}
+.screen.active{display:block;animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:920px;margin:0 auto}
+.card{
+  background:var(--beige);border-radius:24px;padding:24px;
+  box-shadow:0 14px 36px rgba(0,0,0,.28);border:2px solid var(--gold);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M22 3 L41 22 L22 41 L3 22Z' fill='none' stroke='%23d4a84b' stroke-opacity='.22' stroke-width='1.6'/><path d='M22 12 L32 22 L22 32 L12 22Z' fill='%230d4a38' fill-opacity='.05'/><circle cx='22' cy='22' r='2.4' fill='%23d4a84b' fill-opacity='.35'/></svg>");
+}
+.sadubar{height:16px;border-radius:99px;margin:0 auto 18px;max-width:920px;border:1px solid var(--gold);
+  background-color:var(--green);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='16'><path d='M16 1 L31 8 L16 15 L1 8Z' fill='none' stroke='%23f0d68a' stroke-opacity='.6' stroke-width='1.2'/></svg>");}
+.sceneWrap{position:absolute;inset:0;pointer-events:none;opacity:.4}
+.sceneWrap svg{width:100%;height:100%}
+.emblemSvg{display:block;margin:0 auto 8px;width:120px;height:120px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.ico svg{display:block}
+.card > *{position:relative}
+h1,h2,h3{margin:0 0 8px;line-height:1.3;font-family:"Reem Kufi","Tajawal",Tahoma,sans-serif}
+h1{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:800;color:var(--green)}
+h2{font-size:clamp(1.4rem,3.6vw,2rem);font-weight:800;color:var(--green)}
+h3{font-size:1.2rem;color:var(--green)}
+p{margin:6px 0;line-height:1.8}
+.muted{color:#5b6b61;font-size:.98rem}
+.badge{display:inline-block;background:var(--green);color:var(--gold-light);padding:6px 14px;border-radius:99px;font-weight:700;font-size:.95rem;margin:4px 4px 4px 0}
+.gold{color:#b5862b}
+
+.btn{
+  background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#2a2008;border:0;border-radius:14px;
+  padding:12px 22px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 6px 0 #a57f2e,0 10px 18px rgba(0,0,0,.2);transition:transform .12s, box-shadow .12s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a57f2e}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--gold-light);border:2px solid var(--gold);box-shadow:none}
+.btn.ghost:hover{background:rgba(212,168,75,.12)}
+.btn.dark{background:var(--green);color:var(--gold-light);box-shadow:0 6px 0 #062a20}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:16px}
+
+input.name{
+  font:inherit;font-size:1.1rem;padding:12px 16px;border-radius:14px;border:2px solid var(--gold);
+  width:min(420px,100%);text-align:right;background:#fffdf6;color:var(--ink);
+}
+input.name:focus{outline:3px solid var(--gold-light)}
+
+/* Start */
+.hero{text-align:center;padding:10px 0}
+.emblem{font-size:64px;line-height:1;margin-bottom:6px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.meta div{background:#fff;border:1px solid #e3d3a6;border-radius:16px;padding:12px 14px;text-align:center}
+.meta b{display:block;color:var(--green);font-size:1.02rem}
+.meta span{font-size:.95rem;color:#4d5d53}
+
+/* Map */
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;color:var(--gold-light)}
+.topbar h2{color:var(--gold-light);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--beige);border:2px solid var(--gold);border-radius:18px;padding:12px;text-align:center}
+.stat b{font-size:1.6rem;color:var(--green);display:block}
+.stat span{font-size:.92rem;color:#4d5d53}
+.bar{height:14px;background:#d8c592;border-radius:99px;overflow:hidden;margin:4px 0}
+.bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .6s ease}
+.path{
+  position:relative;height:380px;border-radius:24px;overflow:hidden;border:2px solid var(--gold);
+  background:
+    radial-gradient(circle at 80% 20%,rgba(255,255,255,.55),transparent 35%),
+    linear-gradient(180deg,#f3e3b8,#e2c98f 60%,#d9b975);
+  box-shadow:inset 0 0 40px rgba(120,80,20,.15);
+}
+.path svg.route{position:absolute;inset:0;width:100%;height:100%}
+.node{
+  position:absolute;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#2b7a60,var(--green));color:#fff;border:5px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 10px 22px rgba(0,0,0,.3);transition:transform .2s;font:inherit;
+}
+.node:hover:not(.locked){transform:translate(-50%,-50%) scale(1.07)}
+.node .ico{font-size:2.2rem;line-height:1}
+.node .num{font-weight:800;font-size:.9rem;margin-top:2px}
+.node.done{background:radial-gradient(circle at 35% 30%,#3fa57c,#2e7d5b)}
+.node.locked{filter:grayscale(1);opacity:.55;cursor:not-allowed}
+.node.current{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,168,75,.7)}70%{box-shadow:0 0 0 18px rgba(212,168,75,0)}}
+.nlabel{
+  position:absolute;transform:translate(-50%,0);text-align:center;width:200px;font-weight:800;color:var(--green);
+  font-size:1rem;background:rgba(246,238,219,.92);border-radius:12px;padding:4px 8px;border:1px solid var(--gold);
+}
+.stars{color:#c08a1e;font-size:1.2rem;letter-spacing:2px}
+.traveler{position:absolute;font-size:34px;transform:translate(-50%,-50%);transition:left .8s ease, top .8s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));pointer-events:none}
+
+/* Play */
+.playhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:var(--gold-light);margin-bottom:10px;font-weight:700}
+.qtype{display:inline-block;background:var(--green);color:var(--gold-light);border-radius:10px;padding:4px 12px;font-size:.95rem;margin-bottom:8px}
+.qtext{font-size:clamp(1.15rem,3vw,1.45rem);font-weight:800;color:var(--green);line-height:1.7;margin:4px 0 12px}
+.opt{
+  display:block;width:100%;text-align:right;background:#fff;border:2px solid #d9c9a0;border-radius:16px;
+  padding:14px 16px;margin:9px 0;font:inherit;font-size:1.08rem;font-weight:500;color:var(--ink);cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.opt:hover:not(:disabled){transform:translateX(-5px);border-color:var(--green)}
+.opt:disabled{cursor:default}
+.opt.right{background:#d7f2e0;border-color:var(--ok);font-weight:800}
+.opt.wrong{background:#f9dada;border-color:var(--red);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tfwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfwrap .opt{text-align:center;font-size:1.3rem;font-weight:800;margin:0}
+.illus{display:block;margin:6px auto 12px;width:min(340px,100%);border-radius:18px;border:3px solid var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.mapbox{background:#fff;border-radius:18px;border:2px solid #d9c9a0;padding:8px}
+.mapbox svg{width:100%;height:auto;display:block}
+.zone{fill:rgba(212,168,75,.0);stroke:rgba(13,74,56,.0);stroke-width:2;cursor:pointer;transition:fill .2s}
+.zone:hover{fill:rgba(212,168,75,.35);stroke:#0d4a38;stroke-dasharray:5 4}
+.zone.right{fill:rgba(46,139,87,.5);stroke:#1f6b4a;stroke-width:3}
+.zone.wrong{fill:rgba(181,58,58,.4);stroke:var(--red);stroke-width:3}
+.zlabel{font:700 13px "Tajawal",Tahoma,sans-serif;fill:#0d4a38;pointer-events:none}
+.maphint{font-size:.95rem;color:#4d5d53;margin:6px 0 0;text-align:center}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.matchgrid .col{display:flex;flex-direction:column;gap:10px}
+.mi{background:#fff;border:2px solid #d9c9a0;border-radius:14px;padding:12px;font:inherit;font-size:1.02rem;cursor:pointer;text-align:center;color:var(--ink)}
+.mi.sel{border-color:var(--gold);background:#fff4d6;box-shadow:0 0 0 3px rgba(212,168,75,.35)}
+.mi.matched{background:#d7f2e0;border-color:var(--ok);cursor:default;font-weight:800}
+.mi.wrong{background:#f9dada;border-color:var(--red);animation:shake .4s}
+.mi:disabled{cursor:default}
+.explain{
+  margin-top:14px;background:#fffaf0;border-right:6px solid var(--gold);border-radius:14px;padding:14px 16px;
+  animation:fadeIn .4s ease;
+}
+.explain .pg{display:inline-block;font-size:.9rem;background:var(--green);color:var(--gold-light);border-radius:8px;padding:2px 10px;margin-bottom:6px}
+.feedback{font-weight:800;font-size:1.2rem;margin:10px 0 0}
+.feedback.good{color:var(--ok)} .feedback.bad{color:var(--red)}
+.hidden{display:none !important}
+
+/* Result / Final */
+.big{font-size:clamp(2.2rem,7vw,3.6rem);text-align:center;margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.kpis div{background:#fff;border:1px solid #e3d3a6;border-radius:16px;padding:14px;text-align:center}
+.kpis b{font-size:1.7rem;color:var(--green);display:block}
+.kpis span{color:#4d5d53;font-size:.95rem}
+ul.clean{list-style:none;padding:0;margin:8px 0}
+ul.clean li{background:#fff;border:1px solid #e3d3a6;border-radius:12px;padding:10px 14px;margin:6px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Certificate */
+#cert{
+  background:#fffdf5;border:10px double var(--gold);border-radius:18px;padding:34px 28px;text-align:center;
+  position:relative;color:var(--ink);max-width:820px;margin:0 auto;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M22 3 L41 22 L22 41 L3 22Z' fill='none' stroke='%23d4a84b' stroke-opacity='.18' stroke-width='1.4'/></svg>");
+}
+#cert .seal{font-size:54px}
+#cert h2{font-size:2.2rem;color:var(--green);margin:6px 0}
+#cert .who{font-size:1.9rem;font-weight:800;color:#8a6420;border-bottom:2px dashed var(--gold);display:inline-block;padding:0 28px 4px;margin:14px 0}
+#cert .sub{font-size:1.15rem;line-height:2}
+#cert .foot{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px;margin-top:22px;font-size:1rem}
+#cert .foot div b{display:block;color:var(--green)}
+.certbar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-24px;width:10px;height:14px;border-radius:2px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
+
+.footer{color:var(--gold-light);text-align:center;font-size:.92rem;margin-top:22px;opacity:.9}
+
+@media (max-width:620px){
+  .stats{grid-template-columns:1fr}
+  .node{width:80px;height:80px}
+  .node .ico{font-size:1.7rem}
+  .nlabel{width:150px;font-size:.88rem}
+  .matchgrid{grid-template-columns:1fr}
+  .tfwrap{grid-template-columns:1fr 1fr}
+  .path{height:420px}
+}
+
+@media print{
+  body{background:#fff !important}
+  body *{visibility:hidden !important}
+  #cert, #cert *{visibility:visible !important}
+  #cert{position:absolute;left:0;top:0;width:100%;box-shadow:none;max-width:none;border-width:8px}
+  .certbar{display:none !important}
+  .screen{padding:0 !important;min-height:0 !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== شاشة البداية ========== -->
+<section id="s-start" class="screen active">
+  <div class="wrap">
+    <div class="sadubar"></div>
+    <div class="card hero">
+      <svg class="emblemSvg" viewBox="0 0 120 120" role="img" aria-label="شعار سيفان متقاطعان ونخلة">
+        <circle cx="60" cy="60" r="56" fill="#0d4a38" stroke="#d4a84b" stroke-width="4"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="#d4a84b" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g transform="rotate(-38 60 60)"><path d="M60 16 L66 68 L60 74 L54 68Z" fill="#f0d68a"/><rect x="46" y="70" width="28" height="5" rx="2" fill="#d4a84b"/><rect x="57" y="75" width="6" height="16" fill="#8a6420"/><circle cx="60" cy="95" r="3" fill="#d4a84b"/></g>
+        <g transform="rotate(38 60 60)"><path d="M60 16 L66 68 L60 74 L54 68Z" fill="#f0d68a"/><rect x="46" y="70" width="28" height="5" rx="2" fill="#d4a84b"/><rect x="57" y="75" width="6" height="16" fill="#8a6420"/><circle cx="60" cy="95" r="3" fill="#d4a84b"/></g>
+        <circle cx="60" cy="60" r="9" fill="#0d4a38" stroke="#f0d68a" stroke-width="2"/>
+      </svg>
+      <h1>تحدي مستكشفة السعودية</h1>
+      <p class="gold" style="font-size:1.25rem;font-weight:800">مشروع مادة الدراسات الاجتماعية</p>
+      <p style="font-size:1.1rem;font-weight:700;color:var(--green)">الوحدة الأولى: جغرافية المملكة العربية السعودية</p>
+      <div class="meta">
+        <div><b>إعداد الطالبة</b><span>نور عبد الرحمن</span></div>
+        <div><b>الصف</b><span>الثالث المتوسط</span></div>
+        <div><b>مدة التجربة</b><span>5 – 10 دقائق</span></div>
+      </div>
+      <p class="muted">أدخلي اسمك (اختياري) ليظهر في شهادة الإنجاز، ثم ابدئي رحلتك عبر المحطات الثلاث.</p>
+      <div class="row">
+        <input id="inpName" class="name" type="text" maxlength="40" placeholder="اسم اللاعبة (اختياري)">
+      </div>
+      <div class="row">
+        <button class="btn" id="btnStart">ابدئي المغامرة</button>
+        <button class="btn ghost" data-go="s-sources">المصادر</button>
+      </div>
+    </div>
+    <p class="footer">يعمل دون إنترنت · مناسب للجوال واللابتوب وشاشة الفصل</p>
+  </div>
+</section>
+
+<!-- ========== خريطة المغامرة ========== -->
+<section id="s-map" class="screen">
+  <div class="wrap">
+    <div class="topbar">
+      <h2 id="mapHello">مرحباً أيتها المستكشفة</h2>
+      <div class="row" style="margin:0">
+        <button class="btn ghost" data-go="s-sources">المصادر</button>
+        <button class="btn ghost" id="btnReset">ابدئي من جديد</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stPts">0</b><span>مجموع النقاط</span></div>
+      <div class="stat"><b id="stStars">0</b><span>النجوم من 9</span></div>
+      <div class="stat"><b id="stStations">0/3</b><span>المحطات المكتملة</span></div>
+    </div>
+    <div class="bar" style="margin-bottom:16px"><i id="barAll"></i></div>
+
+    <div class="card" style="padding:14px">
+      <h3 style="text-align:center">خريطة المغامرة</h3>
+      <div class="path" id="pathBox">
+        <div class="sceneWrap"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path d="M0 300 Q150 250 300 290 T600 280 V380 H0Z" fill="#c98a4c" opacity=".6"/>
+          <path d="M0 340 Q200 300 380 336 T600 320 V380 H0Z" fill="#a8703c" opacity=".5"/>
+          <g fill="#2e5a3a"><path d="M60 330 Q56 260 64 200" stroke="#6b4a2a" stroke-width="8" fill="none"/><path d="M64 200 Q40 180 20 196 Q44 190 64 200Z"/><path d="M64 200 Q90 180 110 196 Q86 190 64 200Z"/><path d="M64 200 Q56 170 50 160 Q60 176 64 200Z"/></g>
+          <g fill="#2e5a3a"><path d="M540 330 Q546 262 536 204" stroke="#6b4a2a" stroke-width="8" fill="none"/><path d="M536 204 Q510 184 490 200 Q514 194 536 204Z"/><path d="M536 204 Q562 184 582 200 Q558 194 536 204Z"/><path d="M536 204 Q544 172 550 162 Q540 178 536 204Z"/></g>
+        </svg></div>
+        <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 18 62 Q 34 24 50 24 Q 66 24 82 62" fill="none" stroke="#8a6420" stroke-width="3" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div id="nodes"></div>
+        <div class="traveler" id="traveler">🧍‍♀️</div>
+      </div>
+      <p class="maphint">اضغطي على المحطة المفتوحة لتبدئي التحدي. كل محطة تضم 5 أسئلة عشوائية من بنك الأسئلة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== شاشة السؤال ========== -->
+<section id="s-play" class="screen">
+  <div class="wrap">
+    <div class="playhead">
+      <span id="phStation">المحطة</span>
+      <span id="phProg">السؤال 1 من 5</span>
+      <span id="phPts">النقاط: 0</span>
+    </div>
+    <div class="bar" style="margin-bottom:14px"><i id="phBar"></i></div>
+
+    <div class="card">
+      <span class="qtype" id="qType"></span>
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div id="qExp" class="explain hidden"></div>
+      <div id="qFeedback" class="feedback"></div>
+      <div class="row">
+        <button class="btn" id="btnNext" disabled>التالي</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== نتيجة المحطة ========== -->
+<section id="s-result" class="screen">
+  <div class="wrap">
+    <div class="card" style="text-align:center">
+      <div class="emblem" id="resEmblem">🏅</div>
+      <h2 id="resTitle">أحسنتِ!</h2>
+      <div class="big stars" id="resStars">★★★</div>
+      <p class="muted" id="resMsg"></p>
+      <div class="kpis">
+        <div><b id="resPts">0</b><span>نقاط المحطة</span></div>
+        <div><b id="resCorrect">0/5</b><span>إجابات صحيحة</span></div>
+        <div><b id="resTotal">0</b><span>مجموع النقاط</span></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="resNext">المحطة التالية</button>
+        <button class="btn dark" id="resReplay">إعادة المحطة</button>
+        <button class="btn ghost" id="resMap">إلى الخريطة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== النتائج النهائية ========== -->
+<section id="s-final" class="screen">
+  <div class="wrap">
+    <div class="card" style="text-align:center">
+      <div class="emblem">🏆</div>
+      <h2>نتائج المغامرة</h2>
+      <p class="gold" style="font-size:1.4rem;font-weight:800" id="finRank"></p>
+      <div class="kpis">
+        <div><b id="finPts">0</b><span>مجموع النقاط</span></div>
+        <div><b id="finStars">0</b><span>من 9 نجوم</span></div>
+        <div><b id="finPct">0%</b><span>نسبة الإنجاز</span></div>
+      </div>
+      <ul class="clean" id="finList" style="text-align:right"></ul>
+      <div class="row">
+        <button class="btn" id="btnCert">شهادة الإنجاز</button>
+        <button class="btn dark" id="finReplay">لعب جديد</button>
+        <button class="btn ghost" id="finMap">إلى الخريطة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== الشهادة ========== -->
+<section id="s-cert" class="screen">
+  <div class="wrap">
+    <div class="certbar">
+      <button class="btn" id="btnPrint">طباعة الشهادة</button>
+      <button class="btn ghost" id="certBack">رجوع</button>
+    </div>
+    <div id="cert">
+      <svg class="emblemSvg" viewBox="0 0 120 120" role="img" aria-label="شعار سيفان متقاطعان">
+        <circle cx="60" cy="60" r="56" fill="#0d4a38" stroke="#d4a84b" stroke-width="4"/>
+        <g transform="rotate(-38 60 60)"><path d="M60 16 L66 68 L60 74 L54 68Z" fill="#f0d68a"/><rect x="46" y="70" width="28" height="5" rx="2" fill="#d4a84b"/><rect x="57" y="75" width="6" height="16" fill="#8a6420"/></g>
+        <g transform="rotate(38 60 60)"><path d="M60 16 L66 68 L60 74 L54 68Z" fill="#f0d68a"/><rect x="46" y="70" width="28" height="5" rx="2" fill="#d4a84b"/><rect x="57" y="75" width="6" height="16" fill="#8a6420"/></g>
+      </svg>
+      <div style="font-weight:800;color:var(--green)">تحدي مستكشفة السعودية · مشروع مادة الدراسات الاجتماعية</div>
+      <h2>شهادة إنجاز</h2>
+      <p class="sub">تشهد وزارة المشروع المدرسي بأن الطالبة</p>
+      <div class="who" id="certName">الطالبة</div>
+      <p class="sub">قد أتمّت بنجاح مغامرة <b>الوحدة الأولى: جغرافية المملكة العربية السعودية</b><br>
+      من خلال المحطات الثلاث: الموقع والتضاريس، والمناخ وتوزيع السكان، وتركيبة السكان وعددهم.</p>
+      <p class="sub"><span class="stars" id="certStars">★★★</span> &nbsp; مجموع النقاط: <b id="certPts">0</b></p>
+      <div class="foot">
+        <div><b>إعداد الطالبة</b>نور عبد الرحمن</div>
+        <div><b>الصف</b>الثالث المتوسط</div>
+        <div><b>التاريخ</b><span id="certDate"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== المصادر ========== -->
+<section id="s-sources" class="screen">
+  <div class="wrap">
+    <div class="card">
+      <h2>المصادر والمعلومات</h2>
+      <ul class="clean">
+        <li><span>الكتاب الأساسي</span><b>كتاب الدراسات الاجتماعية – الصف الثالث المتوسط (المركز الوطني للمناهج)</b></li>
+        <li><span>الوحدة المعتمدة</span><b>الوحدة الأولى: جغرافية المملكة العربية السعودية (ص 12 – 57)</b></li>
+        <li><span>الدروس</span><b>الموقع (ص 12–17) · مظاهر التضاريس (ص 18–28) · المناخ (ص 29–32) · توزيع السكان (ص 33–40) · تركيبة السكان (ص 41–45) · عدد السكان (ص 46–52)</b></li>
+        <li><span>الصور والرسوم</span><b>رسوم توضيحية أصلية مصممة داخل اللعبة (جبال، كثبان، هرم سكاني) وخريطة تخطيطية مبسطة للمملكة. لا تحتاج اللعبة إلى أي صورة خارجية، وبذلك لا توجد حقوق صور تحتاج إلى توثيق.</b></li>
+        <li><span>ملاحظة</span><b>الخريطة تخطيطية تقريبية للتدريب على الموقع العام، ولا تغني عن الخرائط الدقيقة في الكتاب.</b></li>
+      </ul>
+      <div class="row"><button class="btn" data-go="s-start">رجوع</button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ==================== بيانات اللعبة ==================== */
+const STATIONS = [
+  {
+    name: "الموقع والتضاريس",
+    lessons: "الدرس الأول: الموقع · الدرس الثاني: مظاهر التضاريس · ص 12 – 28",
+    icon: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M4 56 L22 22 L30 34 L40 14 L60 56Z" fill="#f0d68a" stroke="#d4a84b" stroke-width="1.5"/><path d="M40 14 L34 26 L40 24 L46 30 L50 22Z" fill="#fff"/></svg>`,
+    bank: [
+      {t:"mcq", q:"بين أي دائرتي عرض تقع المملكة العربية السعودية؟",
+       o:["16° و32° شمال خط الاستواء","16° و32° جنوب خط الاستواء","32° و48° شمال خط الاستواء","0° و16° شمال خط الاستواء"], a:0,
+       e:"تقع المملكة بين دائرتي العرض 16° و32° شمال خط الاستواء، وتمتد على مدار 16 درجة عرضية تقريباً.", p:"ص 12"},
+      {t:"mcq", q:"أي بحر يحد المملكة من الغرب؟",
+       o:["البحر الأحمر","الخليج العربي","البحر المتوسط","المحيط الهندي"], a:0,
+       e:"يحد المملكة من الغرب البحر الأحمر، ومن الشرق الخليج العربي.", p:"ص 14"},
+      {t:"tf", q:"تشغل المملكة نحو ثلثي مساحة شبه الجزيرة العربية.", v:true,
+       e:"صحيح؛ تشغل المملكة نحو ثلثي مساحة شبه الجزيرة العربية، وتأتي في المركز الثاني عربياً بعد الجزائر من حيث المساحة.", p:"ص 14"},
+      {t:"mcq", q:"ما اسم السهل الساحلي للبحر الأحمر؟",
+       o:["سهل تِهامة","سهل الدهناء","سهل الأحساء","سهل القطيف"], a:0,
+       e:"يعرف السهل الساحلي للبحر الأحمر باسم سهل تهامة، ويمتد نحو 2400 كم تقريباً.", p:"ص 19"},
+      {t:"mcq", q:"المرتفعات الغربية تمتد بمحاذاة أي بحر؟",
+       o:["البحر الأحمر","الخليج العربي","بحر العرب","البحر المتوسط"], a:0,
+       e:"تمتد المرتفعات الغربية بمحاذاة البحر الأحمر بطول نحو 1550 كم.", p:"ص 20"},
+      {t:"mcq", q:"أي الجبال تمثل القسم الجنوبي من المرتفعات الغربية؟",
+       o:["جبال مَدْيَن","جبال الحجاز","جبال السَّرَوات","جبال طويق"], a:2,
+       e:"تنقسم المرتفعات الغربية إلى ثلاثة أقسام: جبال مدين شمالاً، وجبال الحجاز وسطاً، وجبال السروات جنوباً.", p:"ص 20"},
+      {t:"mcq", q:"ما الارتفاع الذي تتجاوزه بعض القمم العالية في المرتفعات الغربية؟",
+       o:["1000 م","3000 م","500 م","5000 م"], a:1,
+       e:"في المرتفعات الغربية عدد من القمم الجبلية العالية يتجاوز ارتفاعها 3000 م فوق مستوى سطح البحر.", p:"ص 20"},
+      {t:"image", q:"ما الظاهرة التضاريسية التي يمثلها الرسم؟", img:"mountains",
+       o:["السهول الساحلية","الجبال والمرتفعات","التكوينات الرملية","الحرات"], a:1,
+       e:"الجبال والمرتفعات الغربية أهم المظاهر التضاريسية في المملكة، وتنحدر انحداراً عمودياً وفجائياً نحو البحر الأحمر.", p:"ص 20"},
+      {t:"match", q:"طابقي كل مصطلح بما يناسبه من التضاريس",
+       pairs:[["سهل تهامة","السهل الساحلي للبحر الأحمر"],["هضبة نجد","أكبر هضاب المملكة"],["حرّة رهاط","أكبر حرات المملكة مساحة"]],
+       e:"سهل تهامة هو السهل الساحلي للبحر الأحمر، وهضبة نجد أكبر هضاب المملكة وتقع في الوسط، وحرّة رهاط أكبر الحرات مساحة.", p:"ص 19 – 23"},
+      {t:"map", q:"انقري على موقع المرتفعات الغربية على الخريطة", zone:"west",
+       e:"تقع المرتفعات الغربية غرب المملكة بمحاذاة البحر الأحمر، وتمتد من الحدود الأردنية شمالاً حتى الحدود اليمنية جنوباً.", p:"ص 20"}
+    ]
+  },
+  {
+    name: "المناخ وتوزيع السكان",
+    lessons: "الدرس الثالث: المناخ · الدرس الرابع: توزيع السكان · ص 29 – 40",
+    icon: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M30 62 Q28 40 34 24" stroke="#f0d68a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#f0d68a"><path d="M34 24 Q22 8 6 16 Q18 14 34 24Z"/><path d="M34 24 Q46 8 60 16 Q48 14 34 24Z"/><path d="M34 24 Q30 6 24 2 Q30 10 34 24Z"/><path d="M34 24 Q44 30 56 36 Q44 34 34 24Z"/><path d="M34 24 Q24 30 12 36 Q24 34 34 24Z"/></g></svg>`,
+    bank: [
+      {t:"mcq", q:"ما مناخ المناطق الوسطى في المملكة؟",
+       o:["حار صيفاً وبارد شتاءً (جاف)","بارد صيفاً وممطر شتاءً","معتدل صيفاً وشتاءً","حار رطب طوال السنة"], a:0,
+       e:"تتميز المناطق الوسطى بالحرارة صيفاً والبرودة شتاءً مع جفاف الهواء.", p:"ص 29"},
+      {t:"mcq", q:"ما مناخ الربع الخالي؟",
+       o:["حار جداً صيفاً وبارد شتاءً (شديد الجفاف)","معتدل ممطر طوال السنة","بارد جداً صيفاً","حار رطب صيفاً ومعتدل شتاءً"], a:0,
+       e:"مناخ الربع الخالي حار جداً صيفاً وبارد شتاءً، وهو شديد الجفاف.", p:"ص 29"},
+      {t:"mcq", q:"في أي المناطق ترتفع الرطوبة ويكون الشتاء معتدلاً؟",
+       o:["السواحل","المناطق الشمالية","المناطق الوسطى","الربع الخالي"], a:0,
+       e:"تتميز السواحل بحرارة صيفية عالية وشتاء معتدل مع ارتفاع الرطوبة.", p:"ص 29"},
+      {t:"tf", q:"تقع أجزاء واسعة من المملكة ضمن الإقليم الصحراوي المداري الجاف.", v:true,
+       e:"صحيح؛ يجعل وقوع المملكة في الإقليم الصحراوي المداري الجاف مناخها جافاً على مدار السنة.", p:"ص 30"},
+      {t:"mcq", q:"ما سبب انخفاض درجات الحرارة في المرتفعات الغربية؟",
+       o:["الارتفاع عن سطح البحر","قربها من البحر","كثافة الغطاء النباتي","الرياح الموسمية"], a:0,
+       e:"تنخفض درجات الحرارة في المرتفعات الغربية نتيجة لارتفاعها عن مستوى سطح البحر.", p:"ص 31"},
+      {t:"mcq", q:"في أي المناطق تهطل الأمطار في جميع فصول السنة تقريباً؟",
+       o:["الجنوب الغربي","الشمال الشرقي","الربع الخالي","الوسط"], a:0,
+       e:"تهطل الأمطار في المملكة بقلة ما عدا جنوبها الغربي، حيث تسقط في جميع فصول السنة تقريباً.", p:"ص 31"},
+      {t:"mcq", q:"كيف تُحسب الكثافة السكانية؟",
+       o:["مجموع السكان ÷ المساحة","المساحة ÷ مجموع السكان","مجموع السكان × المساحة","عدد المواليد ÷ عدد الوفيات"], a:0,
+       e:"الكثافة السكانية = مجموع السكان ÷ المساحة، وتبين عدد السكان الذين يعيشون في الكيلومتر المربع.", p:"ص 35"},
+      {t:"tf", q:"يشكّل سكان المدن النسبة الكبرى من سكان المملكة حالياً.", v:true,
+       e:"صحيح؛ ويزداد عدد سكان المدن بسبب الهجرة إليها من القرى والمراكز.", p:"ص 36"},
+      {t:"image", q:"ما الظاهرة التضاريسية التي يمثلها الرسم؟", img:"dunes",
+       o:["الحرات","التكوينات الرملية","الهضاب","الأودية"], a:1,
+       e:"التكوينات الرملية (الصحاري) تشغل مساحات واسعة، وأكبرها الربع الخالي يليه النفود الكبير.", p:"ص 24"},
+      {t:"map", q:"انقري على الربع الخالي، أكبر التكوينات الرملية في المملكة", zone:"rub",
+       e:"يشغل الربع الخالي مساحة واسعة في جنوب شرق المملكة، وهو أكبر التكوينات الرملية فيها.", p:"ص 24"}
+    ]
+  },
+  {
+    name: "تركيبة السكان وعددهم",
+    lessons: "الدرس الخامس: تركيبة السكان · الدرس السادس: عدد السكان · ص 41 – 52",
+    icon: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M32 3 L37 40 L32 44 L27 40Z" fill="#f0d68a" stroke="#8a6420" stroke-width="1.5"/><rect x="20" y="42" width="24" height="5" rx="2.5" fill="#d4a84b"/><rect x="29.5" y="46" width="5" height="11" fill="#8a6420"/><circle cx="32" cy="60" r="3.2" fill="#d4a84b"/></svg>`,
+    bank: [
+      {t:"image", q:"ما اسم الشكل البياني الذي يمثله الرسم؟", img:"pyramid",
+       o:["الهرم السكاني","الكثافة السكانية","الزيادة الطبيعية","التعداد السكاني"], a:0,
+       e:"الهرم السكاني شكل بياني يوضح تركيب السكان النوعي والعمري، ونسبة كل فئة عمرية للذكور والإناث.", p:"ص 42"},
+      {t:"mcq", q:"ما الفئة العمرية لصغار السن؟",
+       o:["أقل من 15 سنة","من 15 إلى 64 سنة","من 65 سنة فأكثر","من 20 إلى 40 سنة"], a:0,
+       e:"صغار السن هم الأطفال أقل من 15 سنة، ومتوسطو السن من 15 إلى 64 سنة، وكبار السن من 65 سنة فأكثر.", p:"ص 41"},
+      {t:"mcq", q:"ما الفئة العمرية لكبار السن (الشيوخ)؟",
+       o:["من 65 سنة فأكثر","أقل من 15 سنة","من 15 إلى 64 سنة","من 50 إلى 60 سنة"], a:0,
+       e:"كبار السن (الشيوخ) هم من 65 سنة فأكثر.", p:"ص 41"},
+      {t:"mcq", q:"يقسّم التركيب النوعي السكان إلى:",
+       o:["ذكور وإناث","صغار وكبار","حضر وريف","سعوديين وغير سعوديين"], a:0,
+       e:"التركيب النوعي يقسم السكان إلى ذكور وإناث، ويحدد نسبة كل منهما إلى إجمالي السكان.", p:"ص 42"},
+      {t:"tf", q:"قاعدة الهرم السكاني العريضة تدل على أن المجتمع فتيّ.", v:true,
+       e:"صحيح؛ الهرم ذو القاعدة العريضة والجوانب المنحدرة والقمة المدببة يدل على أن المجتمع فتيّ، والعكس يدل على شيخوخة المجتمع.", p:"ص 44"},
+      {t:"mcq", q:"كل كم سنة تقريباً تُجري الدولة التعداد السكاني الشامل؟",
+       o:["كل عشر سنوات","كل سنة","كل خمس سنوات","كل خمسين سنة"], a:0,
+       e:"تُجري الدولة التعداد السكاني الشامل كل عشر سنوات تقريباً، وتجمع فيه المعلومات الميدانية عن السكان.", p:"ص 46"},
+      {t:"match", q:"طابقي كل بيان بما يناسبه",
+       pairs:[["أول تعداد للسكان في المملكة","1394هـ"],["عدد سكان المملكة عام 1443هـ","32,175,244 نسمة"],["تعداد 2022م","أول تعداد رقمي في المملكة"]],
+       e:"كان أول تعداد للسكان عام 1394هـ، وبلغ عدد السكان عام 1443هـ نحو 32,175,244 نسمة، وكان تعداد 2022 أول تعداد رقمي.", p:"ص 47 – 49"},
+      {t:"mcq", q:"ما عدد سكان المملكة عام 1443هـ حسب التعداد؟",
+       o:["32,175,244 نسمة","27,136,977 نسمة","7,009,476 نسمة","2,000,000 نسمة"], a:0,
+       e:"بلغ عدد سكان المملكة عام 1443هـ نحو 32,175,244 نسمة.", p:"ص 47"},
+      {t:"tf", q:"الأيدي العاملة الوافدة تُعد جزءاً دائماً من عدد السكان.", v:false,
+       e:"خطأ؛ الأيدي العاملة الوافدة غير مستقرة، وتعود إلى بلادها بعد انتهاء الحاجة إليها، فلا تُعد جزءاً دائماً من عدد السكان.", p:"ص 50"},
+      {t:"mcq", q:"ما الزيادة الطبيعية للسكان؟",
+       o:["الفرق بين عدد المواليد وعدد الوفيات","عدد الوافدين إلى المملكة","الفرق بين عدد السكان والمساحة","عدد سكان المدن فقط"], a:0,
+       e:"الزيادة الطبيعية هي الفرق بين عدد المواليد والوفيات في مدة زمنية محددة، وتُحسب عادة لكل ألف من السكان.", p:"ص 50"}
+    ]
+  }
+];
+
+const ZONES = {
+  west:  {cx:160, cy:200, rx:22, ry:80, label:"المرتفعات الغربية"},
+  tihama:{cx:132, cy:265, rx:9,  ry:55, label:"سهل تهامة"},
+  najd:  {cx:264, cy:187, rx:60, ry:46, label:"هضبة نجد"},
+  rub:   {cx:360, cy:286, rx:70, ry:48, label:"الربع الخالي"},
+  gulf:  {cx:355, cy:160, rx:14, ry:36, label:"الساحل الشرقي"},
+  nafud: {cx:187, cy:99,  rx:45, ry:20, label:"النفود الكبير"}
+};
+const OUTLINE = "55,77 88,33 110,18 154,35 209,84 275,86 308,99 341,132 356,154 370,180 387,194 469,229 475,286 396,308 330,341 242,352 198,345 194,365 165,330 121,253 88,198 55,132 22,110 20,77";
+
+const ILLUS = {
+  mountains: `<svg class="illus" viewBox="0 0 240 150" role="img" aria-label="حافة هضبة جبلية تشبه حافة جبل طويق">
+    <defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3e8"/><stop offset="1" stop-color="#f6e7c1"/></linearGradient></defs>
+    <rect width="240" height="150" fill="url(#skyA)"/>
+    <circle cx="190" cy="34" r="16" fill="#f5c04d"/>
+    <path d="M0 90 L30 72 L60 84 L90 66 L120 80 L240 70 V150 H0Z" fill="#d9b57a"/>
+    <path d="M0 110 L50 96 L110 108 L160 94 L240 106 V150 H0Z" fill="#b98a55"/>
+    <path d="M0 120 L120 118 L240 124 V150 H0Z" fill="#8a6a4a"/>
+    <path d="M0 122 L120 118 L240 124 V128 L0 126Z" fill="#5c4530"/>
+    <path d="M0 132 L120 136 L240 130 V150 H0Z" fill="#e9dcc0" opacity=".55"/></svg>`,
+  dunes: `<svg class="illus" viewBox="0 0 240 150" role="img" aria-label="كثبان رملية عند غروب الشمس">
+    <defs><linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5d7a"/><stop offset=".55" stop-color="#f3a25a"/><stop offset="1" stop-color="#f7d58a"/></linearGradient></defs>
+    <rect width="240" height="150" fill="url(#sunset)"/>
+    <circle cx="120" cy="78" r="26" fill="#fff0c2"/>
+    <path d="M0 110 Q60 84 120 106 T240 100 V150 H0Z" fill="#e7b778"/>
+    <path d="M0 128 Q80 104 150 126 T240 122 V150 H0Z" fill="#c98a4c"/>
+    <path d="M196 128 Q193 106 200 88" stroke="#5c4530" stroke-width="3" fill="none"/>
+    <g fill="#3f6b3a"><path d="M200 88 Q188 80 180 88 Q190 86 200 90Z"/><path d="M200 88 Q212 80 220 88 Q210 86 200 90Z"/><path d="M200 88 Q196 78 192 74 Q198 80 200 88Z"/></g></svg>`,
+  mountains_old: null,
+  dunes_old: null,
+
+  mountains_old: `<svg class="illus" viewBox="0 0 240 150" role="img" aria-label="رسم جبال">
+    <rect width="240" height="150" fill="#cde9f6"/>
+    <circle cx="200" cy="30" r="14" fill="#f5c04d"/>
+    <path d="M0 150 L60 60 L95 105 L140 30 L190 110 L240 55 L240 150Z" fill="#7b6048"/>
+    <path d="M140 30 L122 62 L134 58 L142 68 L152 56 L162 62Z" fill="#fff"/>
+    <path d="M60 60 L46 84 L74 84Z" fill="#fff"/>
+    <path d="M0 150 L40 128 L80 140 L120 124 L160 138 L200 122 L240 136 L240 150Z" fill="#b08a5c"/></svg>`,
+  dunes_old: `<svg class="illus" viewBox="0 0 240 150" role="img" aria-label="رسم كثبان رملية">
+    <rect width="240" height="150" fill="#f7e2b0"/>
+    <circle cx="50" cy="35" r="16" fill="#f5b041"/>
+    <path d="M0 110 Q60 60 120 105 T240 95 V150 H0Z" fill="#e0ad62"/>
+    <path d="M0 130 Q70 95 140 128 T240 120 V150 H0Z" fill="#c4874a"/></svg>`,
+  pyramid: null // يُولَّد في الدالة buildPyramid
+};
+
+/* ==================== أدوات ==================== */
+const $ = s => document.querySelector(s);
+const shuffle = arr => { const a = arr.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const KEY = "tahadi_mostakshafa_v1";
+const DEFAULT = [
+  {unlocked:true,  done:false, stars:0, best:0},
+  {unlocked:false, done:false, stars:0, best:0},
+  {unlocked:false, done:false, stars:0, best:0}
+];
+let P = load();
+let S = {name:"", station:0, qs:[], qi:0, pts:0, correct:0, st:null};
+
+function load(){ try{ const v = JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(v) && v.length===3) return v; }catch(e){} return JSON.parse(JSON.stringify(DEFAULT)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+
+let AC = null;
+function beep(f){ try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+  const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; g.gain.value = .06;
+  o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + .14); }catch(e){} }
+
+function confetti(){
+  const box = document.createElement("div"); box.className = "confetti";
+  const cols = ["#d4a84b","#0d4a38","#f6eedb","#f0d68a","#2e8b57"];
+  for (let i=0;i<70;i++){ const s=document.createElement("i");
+    s.style.left = (Math.random()*100)+"%"; s.style.background = cols[i%cols.length];
+    s.style.animationDelay = (Math.random()*.7)+"s"; box.appendChild(s); }
+  document.body.appendChild(box); setTimeout(()=>box.remove(), 3400);
+}
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const el = document.getElementById(id); el.classList.add("active");
+  window.scrollTo(0, 0);
+  if (id==="s-map") renderMap();
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) show(g.dataset.go);
+});
+
+function starsText(n){ return "★".repeat(n) + "☆".repeat(3-n); }
+function totalPts(){ return P.reduce((a,x)=>a+(x.best||0),0); }
+function totalStars(){ return P.reduce((a,x)=>a+(x.stars||0),0); }
+function doneCount(){ return P.filter(x=>x.done).length; }
+
+/* ==================== البداية والخريطة ==================== */
+$("#btnStart").addEventListener("click", () => {
+  S.name = $("#inpName").value.trim();
+  show("s-map");
+});
+$("#inpName").addEventListener("keydown", e => { if (e.key==="Enter") $("#btnStart").click(); });
+
+$("#btnReset").addEventListener("click", () => {
+  P = JSON.parse(JSON.stringify(DEFAULT)); save(); renderMap();
+});
+
+const NODE_POS = [{x:18,y:62},{x:50,y:24},{x:82,y:62}];
+function renderMap(){
+  $("#mapHello").textContent = S.name ? `مرحباً ${S.name}، أيتها المستكشفة` : "مرحباً أيتها المستكشفة";
+  const box = $("#nodes"); box.innerHTML = "";
+  let currentIdx = P.findIndex(x=>x.unlocked && !x.done);
+  if (currentIdx<0) currentIdx = 2;
+  P.forEach((st,i) => {
+    const info = STATIONS[i];
+    const b = document.createElement("button");
+    b.className = "node " + (!st.unlocked ? "locked" : st.done ? "done" : "") + (i===currentIdx && st.unlocked && !st.done ? " current" : "");
+    b.style.left = NODE_POS[i].x + "%"; b.style.top = NODE_POS[i].y + "%";
+    b.innerHTML = `<span class="ico">${st.unlocked ? info.icon : "🔒"}</span><span class="num">المحطة ${i+1}</span>`;
+    b.title = st.unlocked ? info.name : "مغلقة: أنهي المحطة السابقة أولاً";
+    b.addEventListener("click", () => { if (st.unlocked) startStation(i); });
+    box.appendChild(b);
+    const lab = document.createElement("div"); lab.className = "nlabel";
+    lab.style.left = NODE_POS[i].x + "%";
+    lab.style.top = (NODE_POS[i].y + 16) + "%";
+    lab.innerHTML = `${info.name}<div class="stars">${st.done ? starsText(st.stars) : (st.unlocked ? "ابدئي" : "مغلقة")}</div>`;
+    box.appendChild(lab);
+  });
+  const tr = $("#traveler");
+  const tPos = NODE_POS[currentIdx];
+  tr.style.left = (tPos.x) + "%"; tr.style.top = (tPos.y - 16) + "%";
+  $("#stPts").textContent = totalPts();
+  $("#stStars").textContent = totalStars();
+  $("#stStations").textContent = doneCount() + "/3";
+  $("#barAll").style.width = (doneCount()/3*100) + "%";
+}
+
+/* ==================== المحطة والأسئلة ==================== */
+function startStation(i){
+  S = {name:S.name, station:i, qs:shuffle(STATIONS[i].bank).slice(0,5), qi:0, pts:0, correct:0, st:null};
+  show("s-play");
+  $("#phStation").textContent = `المحطة ${i+1}: ${STATIONS[i].name}`;
+  renderQ();
+}
+
+const TYPE_LABEL = {mcq:"اختاري الإجابة الصحيحة", tf:"صح أو خطأ؟", image:"خمّني من الرسم", match:"طابقي بين العمودين", map:"انقري على الخريطة"};
+
+function renderQ(){
+  const q = S.qs[S.qi];
+  S.st = {tries:0, mistakes:0, done:false, sel:null, matched:[], rightOrder:[]};
+  $("#phProg").textContent = `السؤال ${S.qi+1} من 5`;
+  $("#phPts").textContent = `النقاط: ${S.pts}`;
+  $("#phBar").style.width = (S.qi/5*100)+"%";
+  $("#qType").textContent = TYPE_LABEL[q.t];
+  $("#qText").textContent = q.q;
+  $("#qExp").classList.add("hidden"); $("#qExp").innerHTML = "";
+  $("#qFeedback").textContent = ""; $("#qFeedback").className = "feedback";
+  $("#btnNext").disabled = true;
+  $("#btnNext").textContent = (S.qi===4) ? "إنهاء المحطة" : "التالي";
+
+  const body = $("#qBody"); body.innerHTML = "";
+  if (q.t==="mcq" || q.t==="image"){
+    if (q.t==="image") body.insertAdjacentHTML("beforeend", imgHTML(q.img));
+    q.o.forEach((txt,i)=>{
+      const b = document.createElement("button"); b.className="opt"; b.textContent = txt;
+      b.addEventListener("click", ()=>choose(i));
+      body.appendChild(b);
+    });
+  } else if (q.t==="tf"){
+    const w = document.createElement("div"); w.className="tfwrap";
+    [["✔ صح",0],["✘ خطأ",1]].forEach(([txt,i])=>{
+      const b=document.createElement("button"); b.className="opt"; b.textContent=txt;
+      b.addEventListener("click", ()=>choose(i)); w.appendChild(b);
+    });
+    body.appendChild(w);
+  } else if (q.t==="map"){
+    body.appendChild(buildMap(q));
+    const h=document.createElement("p"); h.className="maphint"; h.textContent="تلميح: الخريطة تخطيطية تقريبية.";
+    body.appendChild(h);
+  } else if (q.t==="match"){
+    S.st.rightOrder = shuffle(q.pairs.map((_,i)=>i));
+    body.appendChild(document.createElement("div")).className="matchgrid";
+    drawMatch();
+  }
+}
+
+function imgHTML(name){
+  if (name==="pyramid") return buildPyramid();
+  return ILLUS[name];
+}
+
+function buildPyramid(){
+  // أعمدة تمثل الذكور (يسار) والإناث (يمين) حسب الفئات العمرية، تصميم توضيحي
+  const levels = [
+    [72,70],[68,66],[62,60],[56,54],[46,44],[36,35],[26,25],[16,15]
+  ];
+  let bars = "";
+  levels.forEach((lv,i)=>{
+    const y = 14 + i*19, h = 15;
+    const wL = lv[0]*1.4, wR = lv[1]*1.4;
+    bars += `<rect x="${120-wL}" y="${y}" width="${wL}" height="${h}" fill="#0d4a38" rx="2"/>`;
+    bars += `<rect x="120" y="${y}" width="${wR}" height="${h}" fill="#d4a84b" rx="2"/>`;
+  });
+  return `<svg class="illus" viewBox="0 0 240 170" role="img" aria-label="شكل بياني يوضح توزيع السكان حسب الفئات العمرية">
+    <rect width="240" height="170" fill="#fffdf5"/>
+    <line x1="120" y1="8" x2="120" y2="160" stroke="#5b6b61" stroke-width="1"/>
+    ${bars}
+    <text x="30" y="168" font-size="11" fill="#5b6b61" font-family="Tajawal,Tahoma">ذكور</text>
+    <text x="180" y="168" font-size="11" fill="#5b6b61" font-family="Tajawal,Tahoma">إناث</text>
+  </svg>`;
+}
+
+function buildMap(q){
+  const wrap = document.createElement("div"); wrap.className="mapbox";
+  const NS="http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 480 380");
+  svg.setAttribute("role","img"); svg.setAttribute("aria-label","خريطة تخطيطية للمملكة العربية السعودية");
+  const bg = document.createElementNS(NS,"polygon");
+  bg.setAttribute("points", OUTLINE); bg.setAttribute("fill","#f6eedb"); bg.setAttribute("stroke","#0d4a38"); bg.setAttribute("stroke-width","2.5");
+  svg.appendChild(bg);
+  const sea = document.createElementNS(NS,"text");
+  sea.setAttribute("x","40"); sea.setAttribute("y","300"); sea.setAttribute("font-size","13"); sea.setAttribute("fill","#4d7b8a");
+  sea.setAttribute("font-family","Tajawal,Tahoma"); sea.setAttribute("transform","rotate(-70 40 300)"); sea.textContent="البحر الأحمر";
+  svg.appendChild(sea);
+  const gulf = document.createElementNS(NS,"text");
+  gulf.setAttribute("x","395"); gulf.setAttribute("y","110"); gulf.setAttribute("font-size","13"); gulf.setAttribute("fill","#4d7b8a");
+  gulf.setAttribute("font-family","Tajawal,Tahoma"); gulf.textContent="الخليج العربي";
+  svg.appendChild(gulf);
+
+  Object.keys(ZONES).forEach(id=>{
+    const z = ZONES[id];
+    const el = document.createElementNS(NS,"ellipse");
+    el.setAttribute("cx",z.cx); el.setAttribute("cy",z.cy); el.setAttribute("rx",z.rx); el.setAttribute("ry",z.ry);
+    el.setAttribute("class","zone"); el.dataset.id = id;
+    el.addEventListener("click", ()=>zoneClick(id, svg));
+    svg.appendChild(el);
+  });
+  wrap.appendChild(svg);
+  return wrap;
+}
+
+function zoneClick(id, svg){
+  const q = S.qs[S.qi]; const st = S.st;
+  if (st.done) return;
+  const el = svg.querySelector(`.zone[data-id="${id}"]`);
+  if (id === q.zone){
+    st.done = true;
+    el.classList.add("right");
+    flashPoints(st.tries===0 ? 10 : 5);
+    beep(880);
+    revealZone(svg, q.zone, true);
+    finishQ(true);
+  } else {
+    st.tries++; el.classList.add("wrong"); beep(220);
+    if (st.tries>=2){
+      st.done = true;
+      svg.querySelector(`.zone[data-id="${q.zone}"]`).classList.add("right");
+      revealZone(svg, q.zone, false);
+      finishQ(false);
+    } else {
+      $("#qFeedback").textContent = "ليست هذه المنطقة، جربي مرة أخرى"; $("#qFeedback").className="feedback bad";
+    }
+  }
+}
+function revealZone(svg, id, ok){
+  const z = ZONES[id];
+  const t = document.createElementNS("http://www.w3.org/2000/svg","text");
+  t.setAttribute("x", z.cx); t.setAttribute("y", z.cy+4); t.setAttribute("text-anchor","middle");
+  t.setAttribute("class","zlabel"); t.textContent = z.label;
+  svg.appendChild(t);
+  svg.querySelectorAll(".zone").forEach(e=>e.style.pointerEvents="none");
+}
+
+function choose(i){
+  const q = S.qs[S.qi]; const st = S.st;
+  if (st.done) return;
+  const btns = document.querySelectorAll("#qBody .opt");
+  const correctIdx = (q.t==="tf") ? (q.v ? 0 : 1) : q.a;
+  if (i === correctIdx){
+    st.done = true;
+    btns[i].classList.add("right");
+    btns.forEach(b=>b.disabled=true);
+    flashPoints(st.tries===0 ? 10 : 5);
+    beep(880);
+    finishQ(true);
+  } else {
+    st.tries++;
+    btns[i].classList.add("wrong"); btns[i].disabled = true; beep(220);
+    if (st.tries>=2){
+      st.done = true;
+      btns[correctIdx].classList.add("right");
+      btns.forEach(b=>b.disabled=true);
+      finishQ(false);
+    } else {
+      $("#qFeedback").textContent = "إجابة غير صحيحة، جربي مرة أخرى"; $("#qFeedback").className="feedback bad";
+    }
+  }
+}
+
+function flashPoints(p){ S.pts += p; S.lastGain = p; }
+
+function drawMatch(){
+  const q = S.qs[S.qi]; const st = S.st;
+  const grid = $("#qBody .matchgrid");
+  grid.innerHTML = "";
+  const colL = document.createElement("div"); colL.className="col";
+  const colR = document.createElement("div"); colR.className="col";
+  q.pairs.forEach((p,i)=>{
+    const b = document.createElement("button");
+    b.className = "mi" + (st.matched[i] ? " matched" : (st.sel===i ? " sel" : ""));
+    b.textContent = p[0]; b.disabled = !!st.matched[i] || st.done;
+    b.addEventListener("click", ()=>{ st.sel = (st.sel===i ? null : i); drawMatch(); });
+    colL.appendChild(b);
+  });
+  st.rightOrder.forEach(j=>{
+    const b = document.createElement("button");
+    const done = st.matched[j];
+    b.className = "mi" + (done ? " matched" : "");
+    b.textContent = q.pairs[j][1]; b.disabled = !!done || st.done;
+    b.addEventListener("click", ()=>{
+      if (st.sel===null) return;
+      if (st.sel === j){
+        st.matched[j] = true; st.sel = null; beep(880);
+        if (st.matched.filter(Boolean).length === q.pairs.length){
+          st.done = true;
+          const gain = st.mistakes===0 ? 10 : (st.mistakes<=2 ? 5 : 0);
+          flashPoints(gain);
+          drawMatch(); finishQ(gain>0 || true, gain);
+        } else drawMatch();
+      } else {
+        st.mistakes++; st.sel = null; beep(220);
+        drawMatch();
+        $("#qFeedback").textContent = "ليست هذه المطابقة الصحيحة، حاولي مرة أخرى"; $("#qFeedback").className="feedback bad";
+      }
+    });
+    colR.appendChild(b);
+  });
+  grid.appendChild(colL); grid.appendChild(colR);
+}
+
+function finishQ(ok, gainOverride){
+  const q = S.qs[S.qi]; const st = S.st;
+  const gain = (gainOverride!==undefined) ? gainOverride : (S.lastGain||0);
+  S.lastGain = 0;
+  if (gain>0) S.correct++;
+  $("#phPts").textContent = `النقاط: ${S.pts}`;
+  const exp = $("#qExp");
+  exp.innerHTML = `<span class="pg">المرجع: ${q.p}</span><div>${q.e}</div>`;
+  exp.classList.remove("hidden");
+  const fb = $("#qFeedback");
+  if (gain>=10){ fb.textContent = "أحسنتِ! إجابة صحيحة من المرة الأولى +10"; fb.className="feedback good"; }
+  else if (gain>0){ fb.textContent = "صحيح بعد المحاولة الثانية +5"; fb.className="feedback good"; }
+  else { fb.textContent = "لم تكتمل الإجابة الصحيحة هذه المرة، راجعي التفسير"; fb.className="feedback bad"; }
+  $("#btnNext").disabled = false;
+  $("#phBar").style.width = ((S.qi+1)/5*100)+"%";
+  document.querySelectorAll("#qBody .opt, #qBody .mi").forEach(b=>b.disabled=true);
+}
+
+$("#btnNext").addEventListener("click", ()=>{
+  if (!S.st || !S.st.done) return;
+  S.qi++;
+  if (S.qi >= 5) finishStation(); else renderQ();
+});
+
+function finishStation(){
+  const i = S.station; const p = S.pts;
+  const stars = p>=40 ? 3 : p>=25 ? 2 : 1;
+  P[i].done = true;
+  P[i].stars = Math.max(P[i].stars||0, stars);
+  P[i].best = Math.max(P[i].best||0, p);
+  if (i<2) P[i+1].unlocked = true;
+  save();
+
+  $("#resEmblem").textContent = stars===3 ? "🏆" : stars===2 ? "🥈" : "🏅";
+  $("#resTitle").textContent = stars===3 ? "ممتاز! مستكشفة متميزة" : stars===2 ? "أحسنتِ! أداء جيد" : "أنهيتِ المحطة، واصلي التدريب";
+  $("#resStars").textContent = starsText(stars);
+  $("#resMsg").textContent = `المحطة ${i+1}: ${STATIONS[i].name}`;
+  $("#resPts").textContent = p;
+  $("#resCorrect").textContent = S.correct + "/5";
+  $("#resTotal").textContent = totalPts();
+  const nx = $("#resNext");
+  if (i<2){ nx.textContent = "المحطة التالية"; nx.onclick = ()=>startStation(i+1); nx.classList.remove("hidden"); }
+  else { nx.textContent = "النتائج النهائية"; nx.onclick = ()=>showFinal(); }
+  $("#resReplay").onclick = ()=>startStation(i);
+  $("#resMap").onclick = ()=>show("s-map");
+  show("s-result");
+  if (stars>=2) confetti();
+}
+
+/* ==================== النتائج والشهادة ==================== */
+function showFinal(){
+  const pts = totalPts(), st = totalStars();
+  const pct = Math.round(pts/150*100);
+  const rank = st>=8 ? "مستكشفة خبيرة بجغرافية وطنها 🌟" : st>=5 ? "مستكشفة ماهرة 🧭" : "مستكشفة مبتدئة، والتدريب يصنع الفرق 💪";
+  $("#finRank").textContent = rank;
+  $("#finPts").textContent = pts;
+  $("#finStars").textContent = st;
+  $("#finPct").textContent = pct + "%";
+  $("#finList").innerHTML = P.map((x,i)=>`<li><span>المحطة ${i+1}: ${STATIONS[i].name}</span><span class="stars">${starsText(x.stars||0)} · ${x.best||0} نقطة</span></li>`).join("");
+  show("s-final");
+  confetti();
+}
+$("#btnCert").addEventListener("click", ()=>{
+  $("#certName").textContent = S.name || "الطالبة";
+  $("#certPts").textContent = totalPts();
+  $("#certStars").textContent = "⭐ " + totalStars() + " من 9 نجوم";
+  $("#certDate").textContent = new Date().toLocaleDateString("ar-SA-u-ca-gregory", {year:"numeric",month:"long",day:"numeric"});
+  show("s-cert");
+});
+$("#btnPrint").addEventListener("click", ()=>window.print());
+$("#certBack").addEventListener("click", ()=>show("s-final"));
+$("#finReplay").addEventListener("click", ()=>{
+  P = JSON.parse(JSON.stringify(DEFAULT)); save(); show("s-map");
+});
+$("#finMap").addEventListener("click", ()=>show("s-map"));
+$("#resMap").addEventListener("click", ()=>show("s-map"));
+
+/* إعادة الحالة المحفوظة إن وُجدت */
+renderMap();
+</script>
+</body>
+</html>
